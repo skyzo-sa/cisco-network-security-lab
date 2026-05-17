@@ -1,0 +1,32 @@
+enable
+configure terminal
+hostname R2
+no ip domain-lookup
+line console 0
+logging synchronous
+exec-timeout 5 0
+exit
+interface GigabitEthernet0/0
+ip address 10.0.0.2 255.255.255.252
+no shutdown
+exit
+interface GigabitEthernet0/1
+ip address 192.168.20.1 255.255.255.0
+no shutdown
+exit
+ip route 192.168.10.0 255.255.255.0 10.0.0.1
+
+
+### **Step 2: Extended ACL (Advanced Filtering)**
+
+**Control specific services:**
+
+! Allow HTTP from VLAN 10 to VLAN 20 but block Telnet
+access-list 110 permit tcp 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255 eq 80
+access-list 110 deny tcp 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255 eq 23
+access-list 110 permit ip any any
+!
+! Apply to inbound traffic on interface facing R1
+interface GigabitEthernet0/0
+ip access-group 110 in
+exit

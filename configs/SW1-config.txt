@@ -1,0 +1,58 @@
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+line console 0
+logging synchronous
+exec-timeout 5 0
+interface range GigabitEthernet0/1-2
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+exit
+vlan 10
+name Users
+exit
+interface vlan 10
+ip address 192.168.10.5 255.255.255.0
+no shutdown
+exit
+ip default-gateway 192.168.10.1
+
+
+## **Part 4: Port Security**
+
+### **Step 1: Basic Port Security Configuration**
+
+
+! Configure port security on access ports
+interface GigabitEthernet0/1
+switchport mode access
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation restrict
+switchport port-security mac-address sticky
+spanning-tree portfast
+end
+
+### **Step 2: Sticky MAC Address Learning**
+
+
+interface GigabitEthernet0/2
+switchport mode access
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation shutdown
+switchport port-security mac-address sticky
+spanning-tree portfast
+end
+
+
+### **Step 3: Verify Port Security**
+
+show port-security
+show port-security interface GigabitEthernet0/1
+show port-security address
+! Test violation by connecting another device
+
+
