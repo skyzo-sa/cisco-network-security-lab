@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Cisco Network Security Lab
 
 This lab demonstrates implementation of foundational Cisco network security controls in an enterprise environment using Cisco IOS devices.
@@ -58,3 +59,6 @@ The lab includes common issue simulations and remediation procedures for:
 - ACL misconfigurations
 - Port-security violations
 - SSH connectivity problemsgi
+=======
+# cisco-network-security-lab
+>>>>>>> b0bb45175eea3378db9f4408b1bdfa57e068ef7f
