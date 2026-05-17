@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Cisco Network Security Lab
 
 This lab demonstrates implementation of foundational Cisco network security controls in an enterprise environment using Cisco IOS devices.
@@ -40,8 +39,6 @@ The project focuses on:
 ### SSH login
 <img width="1027" height="818" alt="image" src="https://github.com/user-attachments/assets/4e174a9f-6011-4c64-a852-7e150aa42bd4" />
 
-### ACL denies
-### Port-security violations
 ### **Dynamic ARP Inspection**
 ```
 ! Configure DAI on switch
